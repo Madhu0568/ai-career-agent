@@ -1,6 +1,7 @@
 import json
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 from app import database
 from app.config import ROOT_DIR, OPENAI_API_KEY
 from app.schemas import CandidateProfileIn, JobIn, JobSearchIn, AgentChatIn
@@ -16,21 +17,10 @@ async def lifespan(app):
 
 app=FastAPI(title="AI Career Agent API",version="1.0.0",lifespan=lifespan)
 
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 def home():
-    return {
-        "message": "Welcome to the AI Career Agent API",
-        "status": "running",
-        "docs": "/docs",
-        "health": "/health",
-        "available_endpoints": {
-            "list_jobs": "GET /jobs",
-            "save_candidate_profile": "POST /profiles",
-            "get_candidate_profile": "GET /profiles/{candidate_id}",
-            "search_jobs": "POST /jobs/search",
-            "chat_with_agent": "POST /agent/chat"
-        }
-    }
+    demo_file = ROOT_DIR / "app" / "static" / "index.html"
+    return HTMLResponse(content=demo_file.read_text(encoding="utf-8"))
 
 @app.get("/health")
 def health():
