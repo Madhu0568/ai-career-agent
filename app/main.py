@@ -1,3 +1,4 @@
+# Live demo frontend deployment marker: serves app/static/index.html at /
 import json
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
