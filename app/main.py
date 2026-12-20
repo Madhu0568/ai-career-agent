@@ -16,6 +16,22 @@ async def lifespan(app):
 
 app=FastAPI(title="AI Career Agent API",version="1.0.0",lifespan=lifespan)
 
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to the AI Career Agent API",
+        "status": "running",
+        "docs": "/docs",
+        "health": "/health",
+        "available_endpoints": {
+            "list_jobs": "GET /jobs",
+            "save_candidate_profile": "POST /profiles",
+            "get_candidate_profile": "GET /profiles/{candidate_id}",
+            "search_jobs": "POST /jobs/search",
+            "chat_with_agent": "POST /agent/chat"
+        }
+    }
+
 @app.get("/health")
 def health():
     return {"status":"ok","llm_enabled":bool(OPENAI_API_KEY),"embedding_model":"loaded on demand"}
