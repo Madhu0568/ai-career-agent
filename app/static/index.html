@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>AI Career Agent</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--text:#edf3ff;--muted:#9aabc4;--accent:#8b9cff;--accent2:#65d6c4;--danger:#ff9b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1b2b4b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#b8c5ff}.wrap{max-width:1080px;margin:auto;padding:28px 18px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#788bff,#55d4c1);display:grid;place-items:center;color:#081321;font-weight:900;font-size:20px}.eyebrow{color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.top h1{font-size:22px;margin:0}.links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.hero{margin:22px 0 24px}.hero h2{font-size:clamp(28px,5vw,42px);line-height:1.08;max-width:720px;margin:8px 0 12px}.hero p{color:var(--muted);max-width:700px;margin:0}.status{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#65d6a5}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px}.panel{background:rgba(18,29,48,.94);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 16px 40px #0002}.panel h3{margin:0 0 5px;font-size:17px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}label{display:block;color:#c5d1e5;font-size:12px;font-weight:650;margin:13px 0 6px}input,textarea,select{width:100%;border:1px solid #344661;border-radius:10px;background:#0d1728;color:var(--text);padding:11px 12px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:84px}button{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(110deg,#8b9cff,#67d9c6);color:#091321;font-weight:800;cursor:pointer;font:inherit}button:disabled{opacity:.55;cursor:wait}.secondary{background:#263650;color:var(--text);border:1px solid #3a4d6c}.full{width:100%;margin-top:14px}.note{font-size:12px;color:var(--muted);margin-top:12px}.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{background:#1b2a42;color:#cbd6eb;border:1px solid var(--line)}.tab.active{background:#34456b;color:white;border-color:#788bff}.chat{display:flex;flex-direction:column;min-height:520px}.messages{flex:1;min-height:350px;max-height:540px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px 2px 16px}.bubble{max-width:88%;padding:12px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:#1a2941;border:1px solid #2a3d5d}.user{align-self:flex-end;background:#33436a}.composer{display:flex;gap:9px;align-items:flex-end;border-top:1px solid var(--line);padding-top:15px}.composer textarea{min-height:48px;max-height:120px}.composer button{height:48px;min-width:82px}.result{border:1px solid var(--line);background:#101a2b;border-radius:13px;padding:13px;margin-top:10px}.result h4{margin:0 0 4px}.meta{color:var(--muted);font-size:12px}.hidden{display:none!important}.alert{font-size:13px;color:var(--danger);margin-top:10px}.success{color:var(--accent2)}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.chat{min-height:480px}.messages{min-height:300px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">AI</div><div><div class="eyebrow">Career intelligence</div><h1>AI Career Agent</h1></div></div>
+ <nav class="links"><a href="/docs" target="_blank" rel="noreferrer">API Docs</a><a href="https://github.com/Madhu0568/ai-career-agent" target="_blank" rel="noreferrer">GitHub</a><span class="status"><i class="dot"></i><span id="apiStatus">Checking API…</span></span></nav>
+</header>
+<section class="hero">
+ <div class="eyebrow">Find your next opportunity</div>
+ <h2>A smarter way to discover jobs that match your skills.</h2>
+ <p>Save your candidate profile, explore relevant roles with semantic job search, and chat with an AI career assistant grounded in your profile and the indexed job listings.</p>
+</section>
+<div class="layout">
+ <aside class="panel">
+  <h3>Your candidate profile</h3><p class="sub">Add a few details to personalise job matching.</p>
+  <label for="candidate">Candidate ID</label><input id="candidate" value="demo-candidate" maxlength="80">
+  <label for="skills">Skills <span class="meta">(comma separated)</span></label><textarea id="skills" placeholder="Python, SQL, Machine Learning, FastAPI"></textarea>
+  <label for="roles">Preferred roles <span class="meta">(comma separated)</span></label><input id="roles" placeholder="AI Engineer, Python Developer">
+  <label for="locations">Preferred locations <span class="meta">(comma separated)</span></label><input id="locations" placeholder="Hyderabad, Bengaluru, Remote">
+  <label for="level">Experience level</label><select id="level"><option>Entry-level</option><option>Internship</option><option>1-2 years</option><option>Mid-level</option></select>
+  <button class="full" id="saveProfile">Save profile</button><div id="profileMsg" class="note">Your profile is stored by the API for this demo.</div>
+  <p class="note">Demo tip: use a unique Candidate ID if you want to keep your profile separate.</p>
+ </aside>
+ <main class="panel">
+  <div class="tabs"><button class="tab active" id="chatTab">AI Assistant</button><button class="tab secondary" id="searchTab">Job Search</button></div>
+  <section id="chatView" class="chat">
+   <div class="messages" id="messages"><div class="bubble bot">Hi! I'm your AI Career Agent. Save your profile, then ask me to find roles, compare opportunities, or suggest skills to strengthen your profile.</div></div>
+   <div class="composer"><textarea id="message" placeholder="e.g. Find entry-level Python or AI Engineer jobs that match my skills…"></textarea><button id="send">Send</button></div>
+   <div class="note">The assistant uses your saved profile and job-search tools. Responses depend on the indexed demo job data.</div>
+  </section>
+  <section id="searchView" class="hidden">
+   <h3>Semantic job search</h3><p class="sub">Describe the role or skills you want. Results are ranked against your saved profile.</p>
+   <label for="query">What kind of job are you looking for?</label><input id="query" placeholder="Python backend developer with SQL and FastAPI">
+   <button id="searchJobs" class="full">Find matching jobs</button><div id="searchMsg" class="note"></div><div id="results"></div>
+  </section>
+ </main>
+</div>
+<footer>AI Career Agent · FastAPI · Sentence Transformers · OpenAI · <a href="/health" target="_blank" rel="noreferrer">Service health</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const candidate=()=>$('candidate').value.trim()||'demo-candidate';
+const split=id=>$ (id).value.split(',').map(x=>x.trim()).filter(Boolean);
+function addBubble(text,who){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;$('messages').appendChild(el);$('messages').scrollTop=$('messages').scrollHeight;return el}
+async function request(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json().catch(()=>({detail:'The server returned an unreadable response.'}));if(!r.ok)throw new Error(data.detail||('Request failed ('+r.status+')'));return data}
+async function checkHealth(){try{const r=await fetch('/health');const d=await r.json();$('apiStatus').textContent=d.status==='ok'?(d.llm_enabled?'API online · AI enabled':'API online · AI unavailable'):'API status unknown'}catch(e){$('apiStatus').textContent='API unavailable'}}
+$('saveProfile').addEventListener('click',async()=>{const b=$('saveProfile');b.disabled=true;$('profileMsg').textContent='Saving profile…';try{await request('/profiles',{candidate_id:candidate(),skills:split('skills'),preferred_locations:split('locations'),preferred_roles:split('roles'),experience_level:$('level').value});$('profileMsg').textContent='Profile saved successfully.';$('profileMsg').className='note success'}catch(e){$('profileMsg').textContent=e.message;$('profileMsg').className='alert'}finally{b.disabled=false}});
+async function sendMessage(){const message=$('message').value.trim();if(!message)return;const b=$('send');$('message').value='';addBubble(message,'user');const pending=addBubble('Thinking…','bot');b.disabled=true;try{const d=await request('/agent/chat',{candidate_id:candidate(),message});pending.textContent=d.answer||JSON.stringify(d,null,2)}catch(e){pending.textContent='I could not complete that request: '+e.message}finally{b.disabled=false;$('messages').scrollTop=$('messages').scrollHeight}}
+$('send').addEventListener('click',sendMessage);$('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
+$('searchJobs').addEventListener('click',async()=>{const q=$('query').value.trim();if(q.length<2){$('searchMsg').textContent='Please enter at least 2 characters.';return}const b=$('searchJobs');b.disabled=true;$('searchMsg').textContent='Searching jobs…';$('results').innerHTML='';try{const d=await request('/jobs/search',{query:q,candidate_id:candidate(),top_k:5});const items=d.results||[];$('searchMsg').textContent=items.length+' matching result(s)';if(!items.length){$('results').textContent='No matching jobs found in the current demo dataset.'}items.forEach((job,i)=>{const card=document.createElement('div');card.className='result';const h=document.createElement('h4');h.textContent=(i+1)+'. '+(job.title||'Job opportunity');const meta=document.createElement('div');meta.className='meta';meta.textContent=[job.company,job.location,job.final_score!=null?'Match score: '+Number(job.final_score).toFixed(3):''].filter(Boolean).join(' · ');const desc=document.createElement('p');desc.textContent=job.description||job.summary||'';card.append(h,meta,desc);if(job.source_url){const a=document.createElement('a');a.href=job.source_url;a.target='_blank';a.rel='noreferrer';a.textContent='View source';card.append(a)}$('results').append(card)})}catch(e){$('searchMsg').textContent=e.message;$('searchMsg').className='alert'}finally{b.disabled=false}});
+function tab(which){const chat=which==='chat';$('chatView').classList.toggle('hidden',!chat);$('searchView').classList.toggle('hidden',chat);$('chatTab').classList.toggle('active',chat);$('searchTab').classList.toggle('active',!chat);$('searchTab').classList.toggle('secondary',chat);$('chatTab').classList.toggle('secondary',!chat)}
+$('chatTab').addEventListener('click',()=>tab('chat'));$('searchTab').addEventListener('click',()=>tab('search'));checkHealth();
+</script>
+</body>
+</html>
