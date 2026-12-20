@@ -4,11 +4,11 @@ A FastAPI portfolio project demonstrating semantic job retrieval, explainable ca
 
 ## Live Demo
 
-- **Deployed API:** https://ai-career-agent-production-32e6d30c.up.railway.app/
+- **Interactive web demo:** https://ai-career-agent-production-32e6d30c.up.railway.app/
 - **Interactive API documentation (Swagger):** https://ai-career-agent-production-32e6d30c.up.railway.app/docs
 - **Health check:** https://ai-career-agent-production-32e6d30c.up.railway.app/health
 
-The API is deployed on Railway. The health endpoint has reported `status: ok` and `llm_enabled: true`.
+The web demo lets visitors save a sample candidate profile, search the indexed demo jobs, and chat with the AI career assistant. The health endpoint has reported `status: ok` and `llm_enabled: true`.
 
 ## Elip-aligned capabilities
 - LLM agent with tool calling: `search_jobs`, `get_candidate_profile`, and `save_preference`.
@@ -18,7 +18,7 @@ The API is deployed on Railway. The health endpoint has reported `status: ok` an
 - Dynamic index: add/update jobs through the API and delete stale records.
 - RAG-style grounding: retrieved job descriptions and candidate context are supplied to the agent.
 - Retrieval evaluation with Recall@K and Mean Reciprocal Rank (MRR).
-- FastAPI backend, tests, and Dockerfile.
+- FastAPI backend, browser-based demo, tests, and Dockerfile.
 
 ## Run locally
 Python 3.10+:
@@ -30,7 +30,7 @@ pip install -r requirements.txt
 cp .env.example .env
 uvicorn app.main:app --reload
 ```
-API docs: http://127.0.0.1:8000/docs
+Open http://127.0.0.1:8000 for the web demo or http://127.0.0.1:8000/docs for API docs.
 
 The first search downloads/loads `sentence-transformers/all-MiniLM-L6-v2`.
 The core search works without an LLM key. To enable agent chat locally, set `OPENAI_API_KEY` in `.env`; the deployed service has its LLM integration enabled.
@@ -38,7 +38,7 @@ The core search works without an LLM key. To enable agent chat locally, set `OPE
 ## API
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | / | API homepage |
+| GET | / | Interactive web demo |
 | GET | /health | Health check |
 | POST | /profiles | Save candidate profile |
 | GET | /profiles/{candidate_id} | Read profile and preferences |
